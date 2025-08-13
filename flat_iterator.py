@@ -10,7 +10,6 @@ class FlatIterator:
         return self
 
     def __next__(self):
-        # Пропускаем пустые внутренние списки
         while self.outer_idx < len(self.list_of_list) and \
               self.inner_idx >= len(self.list_of_list[self.outer_idx]):
             self.outer_idx += 1
@@ -39,8 +38,6 @@ def test_1():
 
     assert list(FlatIterator(list_of_lists_1)) == \
            ['a', 'b', 'c', 'd', 'e', 'f', 'h', False, 1, 2, None]
-
-    # Дополнительные проверки на пустые внутренние списки
     assert list(FlatIterator([[], ['x'], [], ['y', 'z'], []])) == ['x', 'y', 'z']
     assert list(FlatIterator([])) == []
 

@@ -23,7 +23,6 @@ def test_2():
     assert list(flat_generator(list_of_lists_1)) == \
            ['a', 'b', 'c', 'd', 'e', 'f', 'h', False, 1, 2, None]
 
-    # Тип — генератор
     gen = flat_generator([['a']])
     assert isinstance(gen, types.GeneratorType)
     assert next(gen) == 'a'
@@ -33,7 +32,6 @@ def test_2():
     except StopIteration:
         pass
 
-    # Дополнительные проверки
     assert list(flat_generator([[], ['x'], [], ['y', 'z'], []])) == ['x', 'y', 'z']
     assert list(flat_generator([])) == []
 
